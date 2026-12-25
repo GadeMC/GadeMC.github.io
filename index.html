@@ -264,7 +264,9 @@
 
 
     <footer>
-      GadeMC • ГейдМК — Сервер кота Сёмы (Cat Syoma) © 2026
+      GadeMC • ГейдМК — Сервер кота Сёмы (Cat Syoma) © 2026–<span id="year"></span>
+      </footer>
+      
     </footer>
   </div>
 
@@ -302,6 +304,8 @@
       }
     }
     checkServer();
+        document.getElementById('year').innerText = new Date().getFullYear();
+    
   </script>
 </body>
 </html>
