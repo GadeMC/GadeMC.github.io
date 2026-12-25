@@ -305,7 +305,36 @@
     }
     checkServer();
         document.getElementById('year').innerText = new Date().getFullYear();
-    
+        const snowStyle = document.createElement('style');
+    snowStyle.innerHTML = `
+      .snowflake {
+        position: fixed;
+        top: -10px;
+        color: #ffffff;
+        user-select: none;
+        pointer-events: none;
+        z-index: 9999;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to { transform: translateY(105vh); }
+      }
+    `;
+    document.head.appendChild(snowStyle);
+
+    setInterval(() => {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.innerText = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      flake.style.opacity = Math.random() * 0.7 + 0.3;
+      const duration = Math.random() * 5 + 4;
+      flake.style.animationDuration = duration + 's';
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), duration * 1000);
+    }, 350);
+
   </script>
 </body>
 </html>
