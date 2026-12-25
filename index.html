@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GadeMC — Сервер Minecraft | Cat Syoma</title>
-    <link rel="icon" type="image/jpeg" href="IMG_20261113_083236.jpg">
-  
+  <link rel="icon" type="image/jpeg" href="IMG_20261113_083236.jpg">
   <meta name="description" content="Официальный сайт дружеского сервера Minecraft GadeMC (ГейдМК / Gate MC). Главный админ — кот Сёма. Поддержка Java (NeoForge 1.21.1) и Bedrock Edition." />
   <style>
     :root {
@@ -65,7 +64,7 @@
       border-radius: 8px;
       color: #55ffff;
       font-size: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .motd span { color: var(--gold); font-weight: bold; }
     .ip-box {
@@ -160,15 +159,21 @@
 <body>
   <div class="container">
     <header>
-            <img src="IMG_20261113_083236.jpg" alt="Кот Сёма — главный админ GadeMC" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 3px solid #3ddc84; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(61, 220, 132, 0.35);">
-      
+      <img src="IMG_20261113_083236.jpg" alt="Кот Сёма — главный админ GadeMC" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 3px solid #3ddc84; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(61, 220, 132, 0.35);">
+      <br>
       <div class="badge">🐾 ПРИВАТНЫЙ СЕРВЕР • 5 СЛОТОВ</div>
       <h1>GadeMC</h1>
       <div class="motd">Hi! You're playing with <span>GadeMC!</span> "Cat Syoma"</div>
-      <p style="color: var(--muted); margin-bottom: 16px;">
+      <p style="color: var(--muted); margin-bottom: 14px;">
         Уютный сервер для друзей с поддержкой Java и Bedrock Edition.<br>
         Главный администратор проекта — кот <strong>Сёма</strong> 🐈‍⬛
       </p>
+
+      <div id="status-box" style="margin: 0 auto 16px; display: inline-flex; align-items: center; gap: 8px; background: #0d0f12; border: 1px solid #2d333b; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;">
+        <span id="status-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #9aa5b1; display: inline-block;"></span>
+        <span id="status-text" style="color: #9aa5b1;">Проверяем статус сервера...</span>
+      </div>
+
       <div class="ip-box">
         <div class="ip-text" id="server-ip">GadeMC.aternos.me</div>
         <button class="copy-btn" onclick="copyIP()">Скопировать адрес</button>
@@ -219,7 +224,8 @@
         <li><strong>Главное правило:</strong> кот Сёма следит за порядком!</li>
       </ul>
     </div>
-      <div class="card">
+
+    <div class="card">
       <h2>🛡️ Команда проекта GadeMC</h2>
       <div class="grid">
         <div class="sub-card">
@@ -267,6 +273,32 @@
         setTimeout(() => { btn.innerText = 'Скопировать адрес'; }, 2000);
       });
     }
+
+    async function checkServer() {
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      const apiUrl = 'https://' + 'api.mcsrvstat.us/3/' + 'GadeMC.aternos.me';
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        const isAternosOffline = data.motd && data.motd.clean && data.motd.clean.some(line => line.includes('offline') || line.includes('Aternos'));
+        if (data.online && !isAternosOffline) {
+          dot.style.background = '#3ddc84';
+          dot.style.boxShadow = '0 0 8px #3ddc84';
+          text.style.color = '#3ddc84';
+          text.innerText = `Онлайн • Игроков: ${data.players.online} / ${data.players.max}`;
+        } else {
+          dot.style.background = '#ff5555';
+          dot.style.boxShadow = 'none';
+          text.style.color = '#9aa5b1';
+          text.innerText = 'Сервер сейчас выключен (0 / 5)';
+        }
+      } catch (e) {
+        text.innerText = 'Не удалось проверить статус';
+      }
+    }
+    checkServer();
   </script>
 </body>
 </html>
+
