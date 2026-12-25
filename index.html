@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GadeMC — Сервер Minecraft | Cat Syoma</title>
+  <meta name="description" content="Официальный сайт дружеского сервера Minecraft GadeMC (ГейдМК / Gate MC). Главный админ — кот Сёма. Поддержка Java (NeoForge 1.21.1) и Bedrock Edition." />
+  <style>
+    :root {
+      --bg: #121417;
+      --card: #1c2026;
+      --accent: #3ddc84;
+      --accent-dark: #2bb669;
+      --gold: #ffaa00;
+      --text: #f0f4f8;
+      --muted: #9aa5b1;
+      --border: #2d333b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 50px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      background: linear-gradient(145deg, #1f262e, #16191e);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(61, 220, 132, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 36px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .motd {
+      font-family: monospace;
+      background: #0d0f12;
+      border: 1px solid var(--border);
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: #55ffff;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .motd span { color: var(--gold); font-weight: bold; }
+    .ip-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .ip-text {
+      background: #0d0f12;
+      border: 1px dashed var(--accent);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+    }
+    button.copy-btn {
+      background: var(--accent);
+      color: #0b1911;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button.copy-btn:hover { background: var(--accent-dark); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .sub-card {
+      background: #14171c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .sub-card h3 {
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--text); }
+    code {
+      background: #0d0f12;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: monospace;
+    }
+    .cmd-list { list-style: none; padding: 0; }
+    .cmd-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      gap: 10px;
+    }
+    .cmd-list li:last-child { border-bottom: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">🐾 ПРИВАТНЫЙ СЕРВЕР • 5 СЛОТОВ</div>
+      <h1>GadeMC</h1>
+      <div class="motd">Hi! You're playing with <span>GadeMC!</span> "Cat Syoma"</div>
+      <p style="color: var(--muted); margin-bottom: 16px;">
+        Уютный сервер для друзей с поддержкой Java и Bedrock Edition.<br>
+        Главный администратор проекта — кот <strong>Сёма</strong> 🐈‍⬛
+      </p>
+      <div class="ip-box">
+        <div class="ip-text" id="server-ip">GadeMC.aternos.me</div>
+        <button class="copy-btn" onclick="copyIP()">Скопировать адрес</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>🌐 Как подключиться к серверу</h2>
+      <p style="color: var(--muted); margin-bottom: 14px;">
+        Актуальные <strong>5 цифр порта</strong> меняются при каждом запуске сервера — уточняйте их перед входом!
+      </p>
+      <div class="grid">
+        <div class="sub-card">
+          <h3>☕ Java Edition (ПК и телефоны)</h3>
+          <ul>
+            <li>Загрузчик: <strong>NeoForge 1.21.1</strong> (и <strong>1.12.2</strong> для слабых ПК)</li>
+            <li>В поле «Адрес сервера» вводите адрес вместе с портом: <code>GadeMC.aternos.me:XXXXX</code></li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h3>📱 Bedrock Edition (Android и Windows)</h3>
+          <ul>
+            <li>Версии: <strong>26.40 – 26.71+</strong></li>
+            <li>Адрес сервера: <code>GadeMC.aternos.me</code></li>
+            <li>Порт: <strong>5 цифр запуска</strong> (не 19132)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⌨️ Полезные команды</h2>
+      <ul class="cmd-list">
+        <li><code>/register [пароль]</code> <span>Регистрация при первом входе</span></li>
+        <li><code>/login [пароль]</code> <span>Вход в аккаунт</span></li>
+        <li><code>/sethome</code> <span>Сохранить точку дома</span></li>
+        <li><code>/home</code> <span>Телепортироваться домой</span></li>
+        <li><code>/spawn</code> <span>Вернуться на спавн</span></li>
+        <li><code>/tpa [ник]</code> <span>Запрос на телепорт к другу</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>📜 Правила и доступ</h2>
+      <ul>
+        <li><strong>Максимум 5 игроков:</strong> сервер работает на 2 ГБ ОЗУ, поэтому вход только для своих без лагов.</li>
+        <li><strong>Без гриферства и читов:</strong> уважаем чужие постройки и играем честно.</li>
+        <li><strong>Главное правило:</strong> кот Сёма следит за порядком!</li>
+      </ul>
+    </div>
+
+    <footer>
+      GadeMC • Gate MC • ГейдМК — Сервер кота Сёмы (Cat Syoma) © 2026
+    </footer>
+  </div>
+
+  <script>
+    function copyIP() {
+      const ip = document.getElementById('server-ip').innerText;
+      navigator.clipboard.writeText(ip).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = 'Скопировано! ✓';
+        setTimeout(() => { btn.innerText = 'Скопировать адрес'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
